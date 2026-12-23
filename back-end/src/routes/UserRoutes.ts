@@ -11,13 +11,16 @@ const router = express.Router();
 
 router.post("/register", async (req: Request, res: Response) => {
   try {
-    const { name, email, password, role } = req.body;
+    // Never trust a client-supplied role on public registration.
+    // Self-registered accounts are always customers; elevated roles are
+    // granted only by an admin via /api/admin/user routes.
+    const { name, email, password } = req.body;
 
     const user = await User.findOne({ email });
     if (user) {
       return res.status(400).json({ errorMessage: "User already exists" });
     }
-    const newUser = new User({ name, email, password, role });
+    const newUser = new User({ name, email, password, role: "customer" });
     await newUser.save();
 
     // create JWT payload

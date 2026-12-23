@@ -7,7 +7,6 @@ export type TypeSignUp = {
   name: string;
   email: string;
   password: string;
-  role: string;
 };
 
 export type TypeLoginUserData = {
@@ -33,7 +32,6 @@ export type TypeRegistrationPayload = {
   name: string;
   email: string;
   password: string;
-  role: string;
 };
 
 export type TypeSignInOtpPayload = {

@@ -1,0 +1,10 @@
+{
+  "name": "new-react-app",
+  "private": true,
+  "description": "Root helper. VS Code's NPM Scripts view only activates when package.json exists at the workspace root.",
+  "scripts": {
+    "front:dev": "npm --prefix front-end run dev",
+    "back:dev": "npm --prefix back-end run dev",
+    "back:seed": "npm --prefix back-end run seed"
+  }
+}

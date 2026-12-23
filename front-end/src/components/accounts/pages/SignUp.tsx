@@ -10,9 +10,8 @@ import { Input } from '../../form/Input';
 import { SubmitButton } from '../../form/SubmitButton';
 import { composeInitialState } from '../../utils/Helpers';
 import { useHookForm } from '../../libs/HookForm';
-import { Select, TypeDropdownOptions } from '../../form/Select';
 import { registration } from '../api';
-import { roleOptions, showErrorMessage, showSuccessMessage } from '../../helper/Helper';
+import { showErrorMessage, showSuccessMessage } from '../../helper/Helper';
 import { useAccountStore } from '../../stores/GlobalStore';
 
 const SignUp = () => {
@@ -27,15 +26,13 @@ const SignUp = () => {
   const { initialState, names, labels } = composeInitialState<TypeSignUp>({
     name: "",
     email: "",
-    password: "",
-    role: ""
+    password: ""
   });
 
   const schema = Yup.object<TypeSignUp>().shape({
     email: Yup.string().email().required().label(labels.email),
     name: Yup.string().required().label(labels.name),
-    password: Yup.string().required().label(labels.password),
-    role: Yup.string().required().label(labels.role)
+    password: Yup.string().required().label(labels.password)
   })
 
   const methods = useHookForm<TypeSignUp>({
@@ -104,14 +101,6 @@ const SignUp = () => {
                 name={names.password}
                 label={labels.password}
                 type='password'
-                required
-              />
-            </div>
-            <div className="col-12">
-              <Select
-                name={names.role}
-                label={labels.role}
-                options={roleOptions}
                 required
               />
             </div>
